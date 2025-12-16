@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Thiệp Giáng Sinh Lung Linh ✨🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(120deg, #1b2845, #6a0572, #d90368);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+/* ===== GLOW SOFT ===== */
+.glow {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(255,255,255,0.55), transparent 70%);
+  animation: glowMove 12s infinite alternate ease-in-out;
+  filter: blur(40px);
+  opacity: 0.5;
+  z-index: 0;
+}
+@keyframes glowMove {
+  0% { transform: translate(-20vw, 10vh); }
+  100% { transform: translate(30vw, -15vh); }
+}
+
+/* ===== LED BORDER (MỀM) ===== */
+.led-soft {
+  position: fixed;
+  inset: 0;
+  border: 3px solid transparent;
+  pointer-events: none;
+  border-radius: 12px;
+  animation: ledGlow 3s infinite alternate ease-in-out;
+  z-index: 5;
+}
+@keyframes ledGlow {
+  0% { box-shadow: 0 0 10px #ff4d6d; border-color: #ffd166; }
+  50% { box-shadow: 0 0 20px #4cc9f0; border-color: #ff4d6d; }
+  100% { box-shadow: 0 0 10px #9d4edd; border-color: #4cc9f0; }
+}
+
+/* ===== SHOOTING STAR ===== */
+.shooting-star {
+  position: fixed;
+  width: 3px;
+  height: 120px;
+  background: linear-gradient(to bottom, white, transparent);
+  border-radius: 50%;
+  filter: blur(1px);
+  animation: shoot 1.2s linear forwards;
+  z-index: 20;
+}
+@keyframes shoot {
+  0% { opacity: 1; transform: translate(0,0) rotate(45deg); }
+  100% { opacity: 0; transform: translate(300px, 300px) rotate(45deg); }
+}
+
+/* ===== FIREWORK ===== */
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+  pointer-events: none;
+  z-index: 30;
+}
+@keyframes explode {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(6); }
+}
+
+/* ===== HEART FLOAT ===== */
+@keyframes heartFloat {
+  0% { transform: translateY(0) scale(0.6); opacity: 1; }
+  100% { transform: translateY(-140px) scale(1.2); opacity: 0; }
+}
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: heartFloat 3s linear forwards;
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* ===== SNOW ===== */
+.snow {
+  position: fixed;
+  inset: 0;
+  background-image: url("https://cdn.pixabay.com/photo/2013/07/12/18/39/snow-153595_1280.png");
+  animation: snow 15s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+.snow.slow { animation-duration: 28s; opacity: 0.45; }
+.snow.fast { animation-duration: 8s; opacity: 0.7; }
+
+/* ===== CARD ===== */
+.card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255,255,255,0.15);
+  padding: 30px;
+  max-width: 500px;
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+  box-shadow: 0 0 25px rgba(255,255,255,0.3);
+  transition: transform .2s ease-out;
+}
+.card:hover {
+  transform: perspective(600px) rotateX(10deg) rotateY(-10deg);
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 900;
+  text-shadow: 0 0 12px white;
+}
+
+.name {
+  color: #ffd166;
+  font-size: 18px;
+  margin-top: 14px;
+}
+
+.divider {
+  width: 80px;
+  height: 3px;
+  margin: 15px auto;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ffd166, #ff4d6d, #4cc9f0);
+  box-shadow: 0 0 10px #ffd166;
+}
+
+/* ===== MUSIC BUTTON ===== */
+#music-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  background: rgba(255,255,255,0.25);
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  box-shadow: 0 0 12px rgba(255,255,255,0.6);
+}
+#music-btn:hover { background: rgba(255,255,255,0.4); }
+
+/* ===== POPUP ===== */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+.popup-content {
+  background: rgba(255,255,255,0.15);
+  padding: 30px;
+  width: 85%;
+  max-width: 420px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(255,255,255,0.4);
+  text-align: center;
+  transform: scale(0.4);
+  animation: popupZoom 0.4s ease forwards;
+}
+@keyframes popupZoom {
+  to { transform: scale(1); }
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  cursor: pointer;
+  font-size: 22px;
+  color: #ffd166;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="led-soft"></div>
+
+<!-- SNOW -->
+<div class="snow slow"></div>
+<div class="snow"></div>
+<div class="snow fast"></div>
+
+<!-- POPUP QUÀ -->
+<div id="gift-popup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn">✖</span>
+    <h2>🎁 Phần quà bí mật 🎁</h2>
+    <p>
+      Bạn đã mở phần quà đặc biệt nhất đêm Giáng Sinh! 😆✨<br><br>
+      Và phần quà đó chính là...<br><br>
+      👉 <strong>Một nụ cười thật tươi từ người gửi!</strong> 😜💖<br><br>
+      Quà thật thì… vẫn đang trên đường tới (chắc vậy 😏🎄)
+    </p>
+  </div>
+</div>
+
+<!-- CARD -->
+<div class="card">
+  <h1 class="title">Merry Christmas 🎄✨</h1>
+  <p>Chúc bạn một mùa Giáng Sinh thật ấm áp & tràn ngập yêu thương.</p>
+
+  <p class="name">Gửi đến: 💖 Người đặc biệt 💖</p>
+
+  <div class="divider"></div>
+
+  <p>
+    Chúc bạn có một mùa lễ hội rực rỡ, bình an và thật nhiều niềm vui.<br>
+    Mong mọi điều tốt đẹp nhất luôn đến với bạn trong năm mới.<br>
+    Cảm ơn bạn vì đã luôn tuyệt vời. ❤️🎅
+  </p>
+
+  <p><strong class="gift-open">Click vào đây để xem phần quà bí mật của bạn 🎁</strong></p>
+</div>
+
+<!-- MUSIC -->
+<audio id="bg-music" loop>
+  <source src="https://cdn.pixabay.com/audio/2021/12/07/audio_d3f6a1f1bb.mp3" type="audio/mpeg" />
+</audio>
+<div id="music-btn">🎵 Bật nhạc</div>
+
+<script>
+window.onload = function() {
+
+  /* MUSIC CONTROL */
+  const music = document.getElementById("bg-music");
+  const btn = document.getElementById("music-btn");
+  let isPlaying = false;
+
+  btn.onclick = () => {
+    isPlaying ? music.pause() : music.play();
+    isPlaying = !isPlaying;
+    btn.textContent = isPlaying ? "🔇 Tắt nhạc" : "🎵 Bật nhạc";
+  };
+
+  document.body.addEventListener("click", () => {
+    if (!isPlaying) {
+      music.play();
+      isPlaying = true;
+      btn.textContent = "🔇 Tắt nhạc";
+    }
+  }, { once: true });
+
+  /* POPUP */
+  const popup = document.getElementById("gift-popup");
+  const giftBtn = document.querySelector(".gift-open");
+  const closeBtn = document.querySelector(".close-btn");
+
+  giftBtn.onclick = () => popup.style.display = "flex";
+  closeBtn.onclick = () => popup.style.display = "none";
+  popup.onclick = (e) => { if (e.target === popup) popup.style.display = "none"; };
+
+  /* FIREWORK */
+  setInterval(() => {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random()*innerWidth + "px";
+    f.style.top = Math.random()*innerHeight/2 + "px";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1000);
+  }, 1200);
+
+  /* HEART FLOAT */
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💖";
+    heart.style.left = (Math.random()*80+10) + "vw";
+    heart.style.bottom = "20px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }, 1500);
+
+  /* SHOOTING STARS */
+  setInterval(() => {
+    const star = document.createElement("div");
+    star.className = "shooting-star";
+    star.style.left = Math.random()*innerWidth + "px";
+    star.style.top = Math.random()*innerHeight/2 + "px";
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 1200);
+  }, 2000);
+};
+</script>
+
+</body>
+</html>
